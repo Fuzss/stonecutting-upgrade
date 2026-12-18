@@ -1,0 +1,14 @@
+{
+  "stonecuttingupgrade.configuration.option.stonecuttingupgrade.client.toml.quick_move_all_items": "Quick Move All Items",
+  "stonecuttingupgrade.configuration.option.stonecuttingupgrade.client.toml.quick_move_all_items.button": "Edit",
+  "stonecuttingupgrade.configuration.option.stonecuttingupgrade.client.toml.quick_move_all_items.tooltip": "§eRefill the stonecutter input slot with full stacks, otherwise only single items are moved each time.§r\n§6Default Value: HOLDING_SHIFT§r\n§eAllowed Values: NEVER, HOLDING_SHIFT, ALWAYS§r",
+  "stonecuttingupgrade.configuration.option.stonecuttingupgrade.client.toml.quick_move_last_recipe_input": "Quick Move Last Recipe Input",
+  "stonecuttingupgrade.configuration.option.stonecuttingupgrade.client.toml.quick_move_last_recipe_input.button": "Edit",
+  "stonecuttingupgrade.configuration.option.stonecuttingupgrade.client.toml.quick_move_last_recipe_input.tooltip": "§ePress the repeat recipe key to refill the stonecutter input slot with items from your inventory.§r\n§6Default Value: true§r",
+  "stonecuttingupgrade.configuration.option.stonecuttingupgrade.client.toml.remember_last_recipe": "Remember Last Recipe",
+  "stonecuttingupgrade.configuration.option.stonecuttingupgrade.client.toml.remember_last_recipe.button": "Edit",
+  "stonecuttingupgrade.configuration.option.stonecuttingupgrade.client.toml.remember_last_recipe.tooltip": "§eRe-select the last used recipe in a stonecutter when putting in more of the previous material.§r\n§6Default Value: true§r",
+  "stonecuttingupgrade.configuration.section.stonecuttingupgrade.client.toml": "%s Client Settings",
+  "stonecuttingupgrade.configuration.section.stonecuttingupgrade.client.toml.title": "%s Client Configuration",
+  "stonecuttingupgrade.configuration.title": "%s Configuration"
+}
