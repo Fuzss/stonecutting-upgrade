@@ -249,22 +249,19 @@ public class CustomStonecutterScreen extends StonecutterScreen {
     }
 
     private boolean refillRecipeInputs(InputWithModifiers input) {
+        if (this.matchesRecipeInput(this.getMenu().getCarried())) {
+            return false;
+        }
+
         boolean hasMovedItems = false;
         Slot inputSlot = this.getMenu().getSlot(StonecutterMenu.INPUT_SLOT);
         if (inputSlot.getItem().getCount() < inputSlot.getMaxStackSize(inputSlot.getItem())) {
             boolean moveAllItems = StonecuttingUpgrade.CONFIG.get(ClientConfig.class).quickMoveAllItems.test(input);
-            if (this.matchesRecipeInput(this.getMenu().getCarried())) {
-                hasMovedItems = true;
-                this.refillSlotFromCarried(inputSlot, moveAllItems);
-                if (!moveAllItems || inputSlot.getItem().getCount() >= inputSlot.getMaxStackSize(inputSlot.getItem())) {
-                    return true;
-                }
-            }
 
             int size = this.getMenu().slots.size();
             for (int i = 0; i < size; i++) {
                 Slot slot = this.getMenu().slots.get(i);
-                if (slot.hasItem() && slot.getSection() == Slot.Section.INVENTORY) {
+                if (slot.hasItem() && slot.container instanceof Inventory) {
                     if (this.matchesRecipeInput(slot.getItem())) {
                         hasMovedItems = true;
                         this.refillSlotFromInventory(slot, inputSlot, moveAllItems);
@@ -282,12 +279,6 @@ public class CustomStonecutterScreen extends StonecutterScreen {
 
     private boolean matchesRecipeInput(ItemStack item) {
         return ItemStack.isSameItemSameComponents(item, lastRecipeInput);
-    }
-
-    private void refillSlotFromCarried(Slot inputSlot, boolean moveAllItems) {
-        int buttonNum = moveAllItems ? AbstractContainerMenu.CONTAINER_CLICK_PRIMARY :
-                AbstractContainerMenu.CONTAINER_CLICK_SECONDARY;
-        this.slotClicked(this.getSlotWidget(inputSlot), inputSlot.index, buttonNum, ContainerInput.PICKUP);
     }
 
     private void refillSlotFromInventory(Slot inventorySlot, Slot inputSlot, boolean moveAllItems) {
