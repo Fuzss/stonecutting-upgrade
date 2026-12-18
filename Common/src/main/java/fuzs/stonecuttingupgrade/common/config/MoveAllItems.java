@@ -1,25 +1,25 @@
 package fuzs.stonecuttingupgrade.common.config;
 
-import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.InputWithModifiers;
 
 import java.util.function.Predicate;
 
-public enum MoveAllItems implements Predicate<KeyEvent> {
+public enum MoveAllItems implements Predicate<InputWithModifiers> {
     NEVER {
         @Override
-        public boolean test(KeyEvent keyEvent) {
+        public boolean test(InputWithModifiers input) {
             return false;
         }
     },
     HOLDING_SHIFT {
         @Override
-        public boolean test(KeyEvent keyEvent) {
-            return keyEvent.hasShiftDown();
+        public boolean test(InputWithModifiers input) {
+            return input.hasShiftDown();
         }
     },
     ALWAYS {
         @Override
-        public boolean test(KeyEvent keyEvent) {
+        public boolean test(InputWithModifiers input) {
             return true;
         }
     };
